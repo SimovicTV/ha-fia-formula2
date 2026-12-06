@@ -46,6 +46,26 @@ It deliberately does **not** expose driver names, racing numbers, positions, lap
 
 The rainfall unit is intentionally omitted because the supplied source material did not establish its unit.
 
+## Intended use with F1-Marshal-Panel
+
+This integration is also intended to be used as a Home Assistant data source for the **[F1-Marshal-Panel](https://github.com/SimovicTV/F1-Marshal-Panel)** project.
+
+F1-Marshal-Panel is an ESPHome-based LED marshal panel that receives the current track status from a Home Assistant sensor and displays the corresponding flag or safety-car effect. The original panel project was built around the Formula 1 Racing Sensor entity:
+
+```yaml
+sensor.f1_session_track_status
+```
+
+When using the panel with this FIA Formula 2 integration, the Home Assistant entity mapping must be adapted: use the FIA Formula 2 track-status entity:
+
+```yaml
+sensor.f2_track_status
+```
+
+**Important:** The panel's ESPHome configuration and/or Home Assistant automation must be updated to read `sensor.f2_track_status` instead of `sensor.f1_session_track_status`. Check the exact state strings expected by the panel (for example, clear, yellow, red, Safety Car and Virtual Safety Car) and map the FIA values accordingly. The FIA integration currently exposes the track status message as received from the feed (such as `AllClear`, `Yellow`, `Red`, `SafetyCar` and `VirtualSafetyCar`); these values may need translation in the panel logic or a Home Assistant template sensor.
+
+The two repositories remain separate projects: this repository provides FIA Formula 2 live data, while F1-Marshal-Panel provides the LED panel hardware and display firmware. No automatic entity replacement is made in the panel repository.
+
 ## Installation
 
 ### Home Assistant 2026.11 and later
