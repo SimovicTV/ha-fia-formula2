@@ -1,0 +1,19 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "FIA Formula 2 Live Timing",
+        "description": "Connect to the FIA Formula 2 live timing SignalR hub. The default endpoint is based on the endpoint observed in the supplied Live Timing network capture.",
+        "data": {
+          "url": "SignalR hub URL"
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Enter a valid HTTP or HTTPS URL."
+    },
+    "abort": {
+      "single_instance_allowed": "Only one FIA Formula 2 connection is supported."
+    }
+  }
+}

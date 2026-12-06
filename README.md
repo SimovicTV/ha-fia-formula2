@@ -1,3 +1,5 @@
+> **Off-season notice — December 2026:** The 2026 FIA Formula 2 season has concluded, so live-session testing of this integration is paused until the 2027 season. This project is still in early development (0.1.0) and has not yet been fully validated in Home Assistant during an active F2 session. Live-feed verification and any required fixes will continue when the 2027 season begins.
+
 # FIA Formula 2 Live Timing for Home Assistant
 
 A custom Home Assistant integration that reads the FIA Formula 2 Live Timing feed and exposes only:
